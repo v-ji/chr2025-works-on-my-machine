@@ -45,6 +45,12 @@
 
               echo "Done! Ready to commit."
             '')
+
+            # Data collection is deliberately excluded from `nix build`: it downloads
+            # from the network and its output is annotated by hand before analysis
+            (pkgs.writeShellScriptBin "get-papers" ''
+              jupyter nbconvert --to notebook --execute --inplace get_papers.ipynb
+            '')
           ];
         };
       });
@@ -57,27 +63,26 @@
 
           buildInputs = [ (getPythonEnv pkgs) ];
           buildPhase = ''
-            for nb in "get_papers.ipynb" "evaluation.ipynb"; do
-              echo "Executing $nb..."
+            nb="evaluation.ipynb"
+            echo "Executing $nb..."
 
-              out_dir="outputs/jupyter"
-              out_file=$(basename $nb ".ipynb").ipynb
+            out_dir="outputs/jupyter"
+            out_file=$(basename $nb ".ipynb").ipynb
 
-              jupyter nbconvert \
-                --to notebook \
-                --execute \
-                --ClearMetadataPreprocessor.enabled=True \
-                --output-dir $out_dir \
-                --output $out_file \
-                $nb
+            jupyter nbconvert \
+              --to notebook \
+              --execute \
+              --ClearMetadataPreprocessor.enabled=True \
+              --output-dir $out_dir \
+              --output $out_file \
+              $nb
 
-              echo "Rendering $nb to HTML..."
+            echo "Rendering $nb to HTML..."
 
-              jupyter nbconvert \
-                --output-dir $out_dir \
-                --to html \
-                $out_dir/$out_file
-            done
+            jupyter nbconvert \
+              --output-dir $out_dir \
+              --to html \
+              $out_dir/$out_file
           '';
 
           installPhase = ''

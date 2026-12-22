@@ -28,7 +28,7 @@ The analysis proceeds in two phases:
 
 ## Running the Analysis
 
-1. **Data Collection**: Run `get_papers.ipynb` to download papers to `outputs/papers/` and generate the overview file.
+1. **Data Collection**: Run `get-papers` in the development shell (or open `get_papers.ipynb`) to download papers to `outputs/papers/` and generate the overview file.
 2. **Manual Annotation**: Copy `outputs/papers/papers_overview.csv` to `data/papers_annotated.csv` and add manual annotations.
 3. **Analysis**: Run `evaluation.ipynb` to generate tables and statistics in `outputs/tables/`.
 
@@ -41,11 +41,13 @@ Make sure to [enable the flakes feature](https://wiki.nixos.org/wiki/Flakes#Setu
 
 #### Building the Project
 
-To build the project and execute all notebooks non-interactively:
+To build the project and execute the evaluations notebook non-interactively, run:
 
 ```console
 nix build
 ```
+
+This runs the analysis in `evaluation.ipynb` based on the manual annotations in `data/papers_annotated.csv`. `get_papers.ipynb` is deliberately not part of the build: it downloads papers over the network and its output is annotated by hand, so it cannot be reproduced by a build.
 
 The results will be stored in the Nix store and accessible via the `result` symlink.
 
