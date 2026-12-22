@@ -58,7 +58,7 @@
       packages = forAllSystems (pkgs: {
         default = pkgs.stdenvNoCC.mkDerivation {
           name = "chr2025-works-on-my-machine";
-          version = "1.0.0";
+          version = "1.1.0";
           src = ./.;
 
           buildInputs = [ (getPythonEnv pkgs) ];

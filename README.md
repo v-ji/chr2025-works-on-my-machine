@@ -98,8 +98,8 @@ For users without Nix, a pre-built OCI/Docker image is available for `x86_64-lin
 Download the image from the Releases section and run:
 
 ```console
-docker image load < chr2025-works-on-my-machine-env-1.0.0-x86_64-linux.tar.gz
-$ docker run -it --rm --platform linux/amd64 chr2025-works-on-my-machine-env:1.0.0
+docker image load < chr2025-works-on-my-machine-env-1.1.0-x86_64-linux.tar.gz
+$ docker run -it --rm --platform linux/amd64 chr2025-works-on-my-machine-env:1.1.0
 ```
 
 Inside the container, build the project:
@@ -119,7 +119,7 @@ Results will be available in the `$out` directory.
 To work interactively with notebooks in Docker:
 
 ```console
-docker run -it --rm -p 8888:8888 --platform linux/amd64 chr2025-works-on-my-machine:1.0.0
+docker run -it --rm -p 8888:8888 --platform linux/amd64 chr2025-works-on-my-machine:1.1.0
 ```
 
 Inside the container, obtain a writeable source copy:
