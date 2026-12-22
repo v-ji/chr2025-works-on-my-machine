@@ -138,7 +138,7 @@ Access the notebook at `http://localhost:8888` in your browser.
 
 ### Option 3: Using requirements.txt
 
-A `requirements.txt` file is provided as a best-effort alternative for non-Nix users using Python 3.12.
+A `requirements.txt` file is provided as a best-effort alternative for non-Nix users using Python 3.13.
 However, **using Nix is strongly recommended** for full reproducibility.
 
 First, install the dependencies:

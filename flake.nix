@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   };
 
   outputs =
@@ -108,6 +108,10 @@
             echo "# requirements.txt is provided on a best-effort basis." > $out/requirements.txt
             echo "# Please use Nix for a fully reproducible environment." >> $out/requirements.txt
             pip freeze >> $out/requirements.txt
+            # relax problematic dependencies
+            substituteInPlace $out/requirements.txt \
+              --replace-fail "tinycss2==1.5.1" "tinycss2>=1.5.1" \
+              --replace-fail "bleach==6.3.0" "bleach>=6.3.0"
           '';
         };
       });
