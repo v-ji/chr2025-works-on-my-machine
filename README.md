@@ -84,7 +84,7 @@ This command:
 
 ### Option 2: Using Docker 🐳
 
-For users without Nix, a pre-built OCI/Docker image is available for `x86_64-linux`.
+For users without Nix, a pre-built OCI/Docker image is available for `x86_64-linux` on the [releases page](https://github.com/v-ji/chr2025-works-on-my-machine/releases).
 
 > [!TIP]
 > The image is OCI-compliant and works with both Docker and [Podman](https://podman.io/).
