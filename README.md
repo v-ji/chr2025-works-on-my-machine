@@ -135,15 +135,28 @@ Access the notebook at `http://localhost:8888` in your browser.
 
 ### Option 3: Using requirements.txt
 
-A `requirements.txt` file is provided as a best-effort alternative for non-Nix users.
+A `requirements.txt` file is provided as a best-effort alternative for non-Nix users using Python 3.12.
 However, **using Nix is strongly recommended** for full reproducibility.
 
-The pre-commit script generates this file automatically (see above).
-You may also generate it manually by building the flake’s `requirements` package output:
+First, install the dependencies:
 
 ```console
-nix build '.#requirements'
+pip install -r requirements.txt
 ```
+
+Then start the Jupyter notebook:
+
+```console
+jupyter notebook
+```
+
+> ![NOTE]
+> The pre-commit script generates this file automatically (see above).
+> You may also generate it manually by building the flake’s `requirements` package output:
+>
+> ```console
+> nix build '.#requirements'
+> ```
 
 ## License
 
