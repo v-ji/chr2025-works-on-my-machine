@@ -42,30 +42,30 @@ Nix provides full reproducibility by managing all dependencies in a deterministi
 
 To build the project and execute all notebooks non-interactively:
 
-```sh
-$ nix build
+```console
+nix build
 ```
 
 The results will be stored in the Nix store and accessible via the `result` symlink.
 
 You can also build directly from GitHub without cloning:
 
-```sh
-$ nix build github:v-ji/chr2025-works-on-my-machine
+```console
+nix build github:v-ji/chr2025-works-on-my-machine
 ```
 
 #### Development Environment
 
 To work interactively with the notebooks:
 
-```sh
-$ nix develop
+```console
+nix develop
 ```
 
 This enters a shell with all dependencies available. Start Jupyter with:
 
-```sh
-$ jupyter notebook
+```console
+jupyter notebook
 ```
 
 #### Pre-commit Script
@@ -73,8 +73,8 @@ $ jupyter notebook
 The Nix development shell makes available a `pre-commit` command to perform clean-up tasks before committing.
 Outside the dev shell, you may use:
 
-```sh
-$ nix develop --command pre-commit
+```console
+nix develop --command pre-commit
 ```
 
 This command:
@@ -94,15 +94,15 @@ For users without Nix, a pre-built OCI/Docker image is available for `x86_64-lin
 
 Download the image from the Releases section and run:
 
-```sh
-$ docker image load < chr2025-works-on-my-machine-env-1.0.0-x86_64-linux.tar.gz
+```console
+docker image load < chr2025-works-on-my-machine-env-1.0.0-x86_64-linux.tar.gz
 $ docker run -it --rm --platform linux/amd64 chr2025-works-on-my-machine-env:1.0.0
 ```
 
 Inside the container, build the project:
 
-```sh
-$ buildDerivation
+```console
+buildDerivation
 ```
 
 Results will be available in the `$out` directory.
@@ -115,20 +115,20 @@ Results will be available in the `$out` directory.
 
 To work interactively with notebooks in Docker:
 
-```sh
-$ docker run -it --rm -p 8888:8888 --platform linux/amd64 chr2025-works-on-my-machine:1.0.0
+```console
+docker run -it --rm -p 8888:8888 --platform linux/amd64 chr2025-works-on-my-machine:1.0.0
 ```
 
 Inside the container, obtain a writeable source copy:
 
-```sh
-$ unpackPhase  # or run buildDerivation which also unpacks
+```console
+unpackPhase  # or run buildDerivation which also unpacks
 ```
 
 Start Jupyter:
 
-```sh
-$ jupyter notebook *-source/ --no-browser --ip=0.0.0.0
+```console
+jupyter notebook *-source/ --no-browser --ip=0.0.0.0
 ```
 
 Access the notebook at `http://localhost:8888` in your browser.
@@ -141,8 +141,8 @@ However, **using Nix is strongly recommended** for full reproducibility.
 The pre-commit script generates this file automatically (see above).
 You may also generate it manually by building the flake’s `requirements` package output:
 
-```sh
-$ nix build '.#requirements'
+```console
+nix build '.#requirements'
 ```
 
 ## License
