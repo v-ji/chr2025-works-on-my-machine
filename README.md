@@ -36,7 +36,8 @@ The analysis proceeds in two phases:
 
 ### Option 1: Using Nix ❄️ (Recommended)
 
-Nix provides full reproducibility by managing all dependencies in a deterministic manner.
+[Nix](https://nixos.org/) provides full reproducibility by managing all dependencies in a deterministic manner.
+Make sure to [enable the flakes feature](https://wiki.nixos.org/wiki/Flakes#Setup).
 
 #### Building the Project
 
